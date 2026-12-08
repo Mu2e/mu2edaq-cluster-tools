@@ -337,7 +337,21 @@ Topology files copied by
 (default install directory), third tier.
 .TP
 .I config/mu2e_daq.yaml
-Mu2e DAQ topology (75 hosts in 13 groups).
+Mu2e DAQ topology (77 hosts in 14 groups).
+The MC\-1 gateways
+.B g2gateway01
+and
+.B g2gateway02
+form the group "MC1 Gateways" (reached directly).
+"Farm MC1" jumps through
+.B g2gateway01
+with
+.B proxy_user
+.BR mu2eshift ,
+because that gateway authorizes only
+.B mu2eshift
+and
+.BR mu2edaq .
 .TP
 .I config/nova_daq.yaml\fR, \fIconfig/mu2e_offline.yaml\fR, \fIconfig/fnal_gpvm.yaml
 NOvA DAQ, Mu2e offline and Fermilab GPVM host lists.

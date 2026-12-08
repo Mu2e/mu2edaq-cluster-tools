@@ -164,7 +164,7 @@ Six files under `config/` and four under `config/lan-scan/`:
 
 | File | Kind | Hosts | Jump hosts used |
 |---|---|---|---|
-| `mu2e_daq.yaml` | ssh-selector | 75 in 13 groups | `mu2egateway01.fnal.gov` (62), `mu2edaq-gateway.fnal.gov` (7), none (6) |
+| `mu2e_daq.yaml` | ssh-selector | 77 in 14 groups (1.1.1) | `mu2egateway01.fnal.gov` (46), `g2gateway01.fnal.gov` as `mu2eshift` (18), `mu2edaq-gateway.fnal.gov` (7), none (6) |
 | `nova_daq.yaml` | ssh-selector | 222 in 7 groups | `novadaq-far-gateway-01` (207), `novadaq-near-gateway-01` (9), `mu2egateway01` (4), none (2) |
 | `mu2e_offline.yaml` | ssh-selector | 22 in 5 groups | none (11), `mu2edaq-gateway` (7), `mu2egateway01` (4) |
 | `fnal_gpvm.yaml` | ssh-selector (Fermilab GPVMs) | 35 in 3 groups | none |
@@ -214,6 +214,13 @@ reachable only through `g2gateway01`. This review did not stage or alter that
 change; CLU-001 records the discrepancy. `MC1 Control Room` also uses
 `mu2egateway01`; whether those hosts sit behind the G2 gateways was not
 determined.
+
+Resolved in 1.1.1: `Farm MC1` jumps through `g2gateway01.fnal.gov` with
+`proxy_user: mu2eshift` (the gateway authorizes only `mu2eshift` and `mu2edaq`),
+and a new `MC1 Gateways` group lists `g2gateway01` and `g2gateway02` (the latter
+authorizes none of the DAQ accounts as of 2026-10-02). `MC1 Control Room` stays
+on `mu2egateway01`, the route used as `mu2eshift` in the 2026-10-29 console
+survey. `tests/test_mu2e_daq_inventory.py` pins these facts.
 
 **Jump user.** With no `proxy_user`, the jump login is the destination user.
 VNC entries therefore jump as `mu2ecr0N@mu2egateway01`, DCS as

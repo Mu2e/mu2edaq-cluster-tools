@@ -121,6 +121,25 @@ groups:
 
 ---
 
+### `proxy_user`
+Login used on the `proxy_jump` host for every host in this group. ssh-selector passes `-J <proxy_user>@<proxy_jump>`. When unset, the jump login is the **destination** user, so selecting `mu2etrk` on a host jumps as `mu2etrk@<proxy_jump>` too. Set it when the gateway authorizes fewer accounts than the hosts behind it. Hosts can override it — see [Host fields → proxy_user](#proxy_user-1).
+
+Ignored when `proxy_jump` already contains a login (`user@gateway`). The special value `"default"` resolves to the current OS user (`$USER`).
+
+| | |
+|---|---|
+| Type | string |
+| Default | none (jump as the destination user) |
+
+```yaml
+groups:
+  Farm MC1:
+    proxy_jump: g2gateway01.fnal.gov
+    proxy_user: mu2eshift   # g2gateway01 only authorizes mu2eshift and mu2edaq
+```
+
+---
+
 ## Host fields
 
 Each entry in the `hosts` list supports the following fields.
@@ -229,15 +248,33 @@ The proxy is also skipped automatically (regardless of configuration) when the d
 
 ---
 
+### `proxy_user`
+Login used on the jump host for this specific entry. Overrides the group-level `proxy_user`. Set to `null` to drop a group-level `proxy_user` for this host, so it jumps as the destination user again.
+
+| | |
+|---|---|
+| Type | string or `null` |
+| Default | inherits from group, or none (jump as the destination user) |
+
+```yaml
+- hostname: mu2e-mc1-worker-01.fnal.gov
+  group: Farm MC1
+  proxy_user: mu2edaq
+```
+
+---
+
 ## Override resolution order
 
-For `users` and `proxy_jump` the precedence is, highest first:
+For `users`, `proxy_jump` and `proxy_user` the precedence is, highest first:
 
-1. **Host entry** — any value set directly on the host (including `null` for `proxy_jump`)
+1. **Host entry** — any value set directly on the host (including `null` for `proxy_jump` and `proxy_user`)
 2. **Group defaults** — values set under `groups: <name>:`
-3. **Built-in default** — `users: [default]`, no proxy
+3. **Built-in default** — `users: [default]`, no proxy, jump as the destination user
 
 The host entry wins as soon as the key is **present**, even if its value is `null`. This is what allows `proxy_jump: null` to disable a group-level proxy.
+
+The jump login is chosen in this order: a `user@` already written in `proxy_jump`, then `proxy_user`, then the destination user.
 
 ---
 

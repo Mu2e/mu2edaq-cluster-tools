@@ -120,7 +120,7 @@ jump hosts):
 
 | File | Connections | Through one jump host |
 |---|---|---|
-| `mu2e_daq.yaml` | 75 | 62 via `mu2egateway01` |
+| `mu2e_daq.yaml` | 77 | 46 via `mu2egateway01`, 18 via `g2gateway01` (1.1.1) |
 | `nova_daq.yaml` | 222 | 207 via `novadaq-far-gateway-01` |
 | `mu2e_offline.yaml` | 22 | 7 via `mu2edaq-gateway` |
 
