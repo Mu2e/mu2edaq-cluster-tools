@@ -20,6 +20,7 @@ cache_lifetime: 600   # seconds; set lower (e.g. 60) for a busy cluster
 
 grouplist:
   - Gateways
+  - MC1 Gateways
   - DAQ Control
   - Farm MC2
   - Farm MC1
@@ -43,6 +44,16 @@ groups:
       - mu2edcs
       - mu2etrk
     # no proxy_jump — gateways are directly reachable
+  # MC-1 enclave ingress (g2gateway01/02). Directly reachable, no proxy_jump.
+  # Access survey 2026-10-02 (mu2edaq-trigger-cluster/docs/FINDINGS.md):
+  # g2gateway01 authorizes only mu2eshift and mu2edaq (root is refused);
+  # g2gateway02 is up but currently authorizes NONE of default, mu2edaq or
+  # mu2eshift (its .k5login/GSSAPI setup does not match g2gateway01).
+  MC1 Gateways:
+    users:
+      - default
+      - mu2edaq
+      - mu2eshift
   VNC:
     proxy_jump: mu2egateway01.fnal.gov
     users:
@@ -59,6 +70,10 @@ groups:
       - mu2ecalo
   Farm MC1:
     proxy_jump: g2gateway01.fnal.gov
+    # Jump as mu2eshift whatever the destination account: g2gateway01 only
+    # authorizes mu2eshift and mu2edaq, so jumping as the destination user
+    # (default, mu2ecalo, mu2edcs, mu2etrk) is refused at the gateway.
+    proxy_user: mu2eshift
     users:
       - default
       - mu2edaq
@@ -84,6 +99,9 @@ groups:
       - mu2ecalo
       - mu2edcs
       - mu2etrk
+  # The MC-1 control-room consoles are NOT behind g2gateway01: they were
+  # reached as mu2eshift through mu2egateway01 in the 2026-10-29 console
+  # survey (VNC-Connection-Guide.md section 6.4 in mu2edaq-main).
   MC1 Control Room:
     proxy_jump: mu2egateway01.fnal.gov
     users:
@@ -277,6 +295,17 @@ hosts:
   - nickname: "Gateway 03"
     hostname: mu2egateway03.fnal.gov
     group: Gateways
+
+  # ── MC1 Gateways ──────────────────────────────────────────────────────────
+
+  - nickname: "MC1 Gateway 01"
+    hostname: g2gateway01.fnal.gov
+    group: MC1 Gateways
+
+  # Up, but authorizes none of the group's accounts as of 2026-10-02.
+  - nickname: "MC1 Gateway 02"
+    hostname: g2gateway02.fnal.gov
+    group: MC1 Gateways
 
   # ── DAQ Control ───────────────────────────────────────────────────────────
 
