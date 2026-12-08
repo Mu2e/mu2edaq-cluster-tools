@@ -16,7 +16,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        # ubuntu-24.04, not ubuntu-latest: newer runner images no longer provide Python 3.9.
+        os: [ubuntu-24.04, macos-latest]
         # 3.9 is requires-python's floor and the AlmaLinux 9 system Python.
         python-version: ["3.9", "3.10", "3.11", "3.12"]
         experimental: [false]
