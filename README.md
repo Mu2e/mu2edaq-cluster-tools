@@ -74,7 +74,7 @@ not work; use [pip](#with-pip) there.)
 Check the install:
 
 ```bash
-ssh-selector --version     # prints: ssh-selector 1.1.0
+ssh-selector --version     # prints: ssh-selector 1.1.1
 mu2essh                    # opens straight on the Mu2e DAQ cluster
 novassh                    # ... the NOvA DAQ cluster
 fnalssh                    # ... the Fermilab GPVMs
